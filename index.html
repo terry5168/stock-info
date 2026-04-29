@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>股市实时资讯 - Stock Info</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- 顶部导航 -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">📈</span>
+        <span class="logo-text">Stock Info</span>
+      </div>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="搜索股票代码或名称...">
+        <button id="search-btn">搜索</button>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" title="切换主题">
+          <span class="icon-dark">🌙</span>
+          <span class="icon-light">☀️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="main-content">
+      <!-- 市场概览 -->
+      <section class="market-overview">
+        <h2>市场概览</h2>
+        <div class="index-cards" id="index-cards">
+          <!-- 动态加载 -->
+        </div>
+      </section>
+
+      <!-- 两栏布局 -->
+      <div class="two-columns">
+        <!-- 左侧：自选股 -->
+        <section class="watchlist-section">
+          <div class="section-header">
+            <h2>自选股</h2>
+            <button id="add-stock-btn" class="btn-primary">+ 添加</button>
+          </div>
+          <div class="stock-list" id="watchlist">
+            <!-- 动态加载 -->
+          </div>
+        </section>
+
+        <!-- 右侧：新闻资讯 -->
+        <section class="news-section">
+          <div class="section-header">
+            <h2>财经资讯</h2>
+            <div class="tabs">
+              <button class="tab active" data-tab="all">全部</button>
+              <button class="tab" data-tab="a">A股</button>
+              <button class="tab" data-tab="us">美股</button>
+              <button class="tab" data-tab="hk">港股</button>
+            </div>
+          </div>
+          <div class="news-list" id="news-list">
+            <!-- 动态加载 -->
+          </div>
+        </section>
+      </div>
+
+      <!-- 板块行情 -->
+      <section class="sector-section">
+        <h2>板块行情</h2>
+        <div class="sector-grid" id="sector-grid">
+          <!-- 动态加载 -->
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部 -->
+    <footer class="footer">
+      <p>数据来源：新浪财经、东方财富 | 仅供参考，不构成投资建议</p>
+    </footer>
+  </div>
+
+  <!-- 添加股票弹窗 -->
+  <div class="modal" id="add-stock-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>添加自选股</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="stock-code-input" placeholder="输入股票代码（如：sh600519）">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="cancel-add">取消</button>
+        <button class="btn-primary" id="confirm-add">确认添加</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 股票详情弹窗 -->
+  <div class="modal" id="stock-detail-modal">
+    <div class="modal-content large">
+      <div class="modal-header">
+        <h3 id="stock-detail-title">股票详情</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="stock-detail-content" id="stock-detail-content">
+          <!-- 动态加载 -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
